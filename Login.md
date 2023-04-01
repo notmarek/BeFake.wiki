@@ -23,9 +23,11 @@ We then receive the following response,
     'errorText': 'sample' // only included if status different than 0.
 }
 ```
+
 which will be needed to send the OTP code.
 
 BeFake then sends the entered code to `POST https://auth.bereal.team/api/vonage/check-code`:
+
 **Payload**:
 ``` js
 {
@@ -35,6 +37,7 @@ BeFake then sends the entered code to `POST https://auth.bereal.team/api/vonage/
 ```
 
 Expecting a vonage-specific token, which will be converted to a regular BeReal token using a POST request to `https://www.googleapis.com/identitytoolkit/v3/relyingparty/verifyCustomToken`.
+
 **Payload**:
 ``` js
 {
@@ -42,6 +45,7 @@ Expecting a vonage-specific token, which will be converted to a regular BeReal t
     "returnSecureToken": True
 }
 ```
+
 Which returns the same response as the regular firebase endpoint, ableit without any value for localId and phoneNumber.
 
 ### Troubleshooting
