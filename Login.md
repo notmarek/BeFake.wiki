@@ -49,6 +49,11 @@ Expecting a vonage-specific token, which will be converted to a regular BeReal t
 Which returns the same response as the regular firebase endpoint, ableit without any value for localId and phoneNumber.
 
 ### Troubleshooting
+If you enter the wrong code, you get this response from check-code:
+``` js
+{'error': 'Bad Request', 'statusCode': 400, 'message': 'Bad Request', 'errorKey': None, 'fields': None, 'timestamp': '2023-04-03T12:19:24.920Z', 'requestId': 'foobar'}
+```
+
 If you happen to get an error when requesting a code (ratelimit, invalid number, etc), BeFake will output the error message provided in the response. You might also get a 400 error when hitting the rate limit ([#64](../issues/64))
 
 If you have already requested a code multiple times, you might want to enter the latest code you received. This has been confirmed to work in [#58](../issues/58)
